@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c171e">
+  <title>MoWay — From Raw Data to Probabilities</title>
+  <meta name="description" content="Follow MoWay’s charging-queue records to actual nightly counts, histogram bins and probabilities, then representative values for a simplified simulation.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23b7ed78'/%3E%3Cpath d='M35 8 16 35h15l-3 21 21-29H34z' fill='%23111e25'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="case.css"><link rel="stylesheet" href="course.css"><link rel="stylesheet" href="code-plan.css">
+<link rel="stylesheet" href="course-links.css"></head>
+<body>
+<a class="skip-link" href="#raw-data">Skip to the raw data</a>
+<header class="site-header"><a class="brand" href="./" aria-label="MoWay home"><span class="brand-bolt" aria-hidden="true">ϟ</span><span>MoWay<small>THE NIGHT SHIFT</small></span></a><span class="course-label">MGT 809 · LECTURE 9</span><span class="data-header-note">The data behind the model</span><nav class="course-links" aria-label="Class links"><a href="../">Course home</a><a href="checkin.html">Check in for class</a></nav></header>
+<main>
+  <nav class="course-nav" aria-label="Course modules"><a href="./"><span>1</span><div>Understand the case<small>Make an initial recommendation</small></div></a><a href="framework.html" aria-current="step"><span>2</span><div>Build the framework<small>Daily rules and arrival data</small></div></a><a href="code.html"><span>3</span><div>Write the R code<small>Short examples, real R</small></div></a><a href="decision.html"><span>4</span><div>Make a decision<small>Compare total annual costs</small></div></a></nav>
+  <nav class="planning-nav" aria-label="Framework pages"><a href="framework.html">The daily table</a><a href="code-plan.html" aria-current="page">Arrival data</a></nav>
+  <div class="data-intro"><p class="eyebrow">STEP 2 · UNDERSTAND THE INPUT</p><h1>From raw data to probabilities.</h1><p class="lead">Turn a record of past arrivals into a model for future nights.</p><p class="teaching-note">Fictional teaching data · 100 nights · one charging hub</p></div>
+
+  <section class="data-section" aria-labelledby="raw-data">
+    <div class="section-copy"><span class="tag">COLLECT</span><h2 id="raw-data" tabindex="-1">Raw data</h2><p>Staff log each car when it first joins the charging queue. Each row records <strong>one new arrival</strong>, before charging begins.</p><p>Count the records for each date to get <strong>actual nightly arrivals</strong>. Include nights with zero arrivals.</p><p class="section-note">Cars already waiting from yesterday do not count as new arrivals.</p></div>
+    <figure class="sheet-figure">
+      <div class="spreadsheet">
+        <div class="sheet-title"><span class="sheet-icon" aria-hidden="true">▦</span><strong>arrival_log.csv</strong><span>Selected records</span></div>
+        <div class="sheet-scroll" tabindex="0" role="region" aria-label="Example raw arrival records">
+          <table class="sheet-table raw-table" aria-label="Raw charging-queue log">
+            <thead><tr class="column-letters" aria-hidden="true"><th></th><th>A</th><th>B</th><th>C</th></tr><tr class="field-names"><td class="row-number" aria-hidden="true">1</td><th scope="col">date</th><th scope="col">check_in</th><th scope="col">car_id</th></tr></thead>
+            <tbody>
+              <tr><td class="row-number" aria-hidden="true">2</td><td>2026-01-01</td><td>17:42</td><td>MW041</td></tr>
+              <tr><td class="row-number" aria-hidden="true">3</td><td>2026-01-01</td><td>17:48</td><td>MW108</td></tr>
+              <tr><td class="row-number" aria-hidden="true">4</td><td>2026-01-01</td><td>17:51</td><td>MW026</td></tr>
+              <tr class="omitted-row"><td class="row-number" aria-hidden="true">…</td><td colspan="3">23 more records for January 1</td></tr>
+              <tr class="selected-row"><td class="row-number" aria-hidden="true">28</td><td>2026-01-01</td><td>21:26</td><td>MW063</td></tr>
+              <tr><td class="row-number" aria-hidden="true">29</td><td>2026-01-02</td><td>17:36</td><td>MW014</td></tr>
+              <tr><td class="row-number" aria-hidden="true">30</td><td>2026-01-02</td><td>17:44</td><td>MW087</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="sheet-tab"><span>queue_check_ins</span><small>One row = one car</small></div>
+      </div>
+      <figcaption>January 1 has 27 vehicle records: 27 new cars needing a charge.</figcaption>
+      <div class="nightly-snapshot"><p>Nightly totals · selected dates</p><table aria-label="Actual nightly arrival counts before grouping"><thead><tr><th scope="col">2026-01-01</th><th scope="col">2026-01-02</th><th scope="col">2026-01-03</th></tr></thead><tbody><tr><td><strong>27</strong> cars</td><td><strong>12</strong> cars</td><td><strong>0</strong> cars</td></tr></tbody></table></div>
+    </figure>
+  </section>
+
+  <section class="data-section distribution-section" aria-labelledby="distribution-title">
+    <div class="section-copy"><span class="tag">SUMMARIZE</span><h2 id="distribution-title">Build bins and probabilities</h2><p>Group the actual nightly counts into ranges, called <strong>bins</strong>. A night with 27 arrivals belongs in the <strong>25–34 cars</strong> bin.</p><p>Count the nights in each bin, then divide by <strong>100 nights</strong> to get its estimated probability.</p><div class="probability-example"><span>For the 25–34 cars bin</span><p><strong>10 nights / 100 nights</strong><b>= 0.10 = 10%</b></p></div></div>
+    <figure class="distribution-figure">
+      <div class="distribution-card">
+        <div class="distribution-heading"><strong>The 100-night history</strong><span>Frequency by arrival range</span></div>
+        <div class="distribution-scroll" tabindex="0" role="region" aria-label="Arrival bins, frequencies, and probabilities">
+          <table class="distribution-table" aria-label="Historical arrival bins and estimated probabilities">
+            <tbody>
+              <tr class="histogram-row">
+                <th scope="row">Nights<small>out of 100</small></th>
+                <td><div class="histogram-column"><strong>30</strong><div class="histogram-bar" style="--nights:30" aria-hidden="true"></div></div></td>
+                <td><div class="histogram-column"><strong>30</strong><div class="histogram-bar" style="--nights:30" aria-hidden="true"></div></div></td>
+                <td><div class="histogram-column"><strong>20</strong><div class="histogram-bar" style="--nights:20" aria-hidden="true"></div></div></td>
+                <td class="example-column"><div class="histogram-column"><strong>10</strong><div class="histogram-bar" style="--nights:10" aria-hidden="true"></div></div></td>
+                <td><div class="histogram-column"><strong>5</strong><div class="histogram-bar" style="--nights:5" aria-hidden="true"></div></div></td>
+                <td><div class="histogram-column"><strong>5</strong><div class="histogram-bar" style="--nights:5" aria-hidden="true"></div></div></td>
+              </tr>
+              <tr class="bin-values"><th scope="row">Bin<small>cars per night</small></th><td>0–4</td><td>5–14</td><td>15–24</td><td class="example-column">25–34</td><td>35–44</td><td>45–54</td></tr>
+              <tr class="probability-values"><th scope="row">Probability</th><td>30%</td><td>30%</td><td>20%</td><td class="example-column">10%</td><td>5%</td><td>5%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <figcaption>These bins cover the nightly counts in this teaching dataset. Each bar counts <strong>nights</strong>; the original counts remain unchanged.</figcaption>
+    </figure>
+  </section>
+
+  <section class="data-section" aria-labelledby="model-inputs">
+    <div class="section-copy"><span class="tag">SIMPLIFY</span><h2 id="model-inputs">Choose representative values</h2><p>For our first simulation, choose <strong>one car count to represent each bin</strong>. We represent the 25–34 cars bin by 30 cars.</p><p>Express that value in groups of ten: <strong>30 cars = 3 groups</strong>. Keep the bin’s probability, so <code>arrival = 3</code> has a 10% chance.</p><div class="unit-note"><strong>Why groups of 10?</strong><p>One group matches one dock’s nightly capacity. Six possible arrival values keep the first simulation simple.</p></div></div>
+    <figure class="sheet-figure">
+      <div class="spreadsheet">
+        <div class="sheet-title"><span class="sheet-icon" aria-hidden="true">▦</span><strong>simulation_inputs.csv</strong><span>Our simplified model</span></div>
+        <div class="sheet-scroll" tabindex="0" role="region" aria-label="Representative values for simulation">
+          <table class="sheet-table representative-table" aria-label="Arrival bins mapped to representative car counts, groups, and probabilities">
+            <thead><tr class="column-letters" aria-hidden="true"><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr class="field-names"><td class="row-number" aria-hidden="true">1</td><th scope="col">bin<small>cars per night</small></th><th scope="col">rep_cars<small>chosen value</small></th><th scope="col">arrival<small>groups of 10</small></th><th scope="col">probability</th></tr></thead>
+            <tbody>
+              <tr><td class="row-number" aria-hidden="true">2</td><td>0–4</td><td>0</td><td>0</td><td>30%</td></tr>
+              <tr><td class="row-number" aria-hidden="true">3</td><td>5–14</td><td>10</td><td>1</td><td>30%</td></tr>
+              <tr><td class="row-number" aria-hidden="true">4</td><td>15–24</td><td>20</td><td>2</td><td>20%</td></tr>
+              <tr class="selected-row"><td class="row-number" aria-hidden="true">5</td><td>25–34</td><td>30</td><td class="result-cell">3</td><td>10%</td></tr>
+              <tr><td class="row-number" aria-hidden="true">6</td><td>35–44</td><td>40</td><td>4</td><td>5%</td></tr>
+              <tr><td class="row-number" aria-hidden="true">7</td><td>45–54</td><td>50</td><td>5</td><td>5%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="sheet-tab"><span>simulation_inputs</span><small>One value per bin · probabilities preserved</small></div>
+      </div>
+      <figcaption>Using one value per bin is a <strong>modeling approximation</strong>. It removes variation within each bin and can affect estimated backlog.</figcaption>
+      <p class="draw-connection">For a future night, draw <code>arrival</code> from 0–5 using these probabilities. Values can repeat. The simulation uses this simplified historical pattern as its model for future arrivals.</p>
+    </figure>
+  </section>
+  <div class="data-handoff"><a href="framework.html" class="back-link">Back to the daily table</a><a href="code.html" class="primary button-link">Continue to the R lessons</a></div>
+  <footer><span>MoWay · Observe, summarize, model.</span><a href="./">Return to the case</a></footer>
+</main>
+</body>
+</html>

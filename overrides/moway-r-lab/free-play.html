@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0c171e">
+  <meta name="description" content="Write real R, run a charging hub, and keep every car accounted for. An interactive MGT 809 simulation lab.">
+  <title>MoWay — Night Shift</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23b7ed78'/%3E%3Cpath d='M35 8 16 35h15l-3 21 21-29H34z' fill='%23111e25'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+<link rel="stylesheet" href="course-links.css"></head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="MoWay Night Shift home"><span class="brand-mark">ϟ</span><span>MoWay<span class="brand-sub">NIGHT SHIFT</span></span></a>
+    <div class="course"><a href="code.html" style="color:var(--lime)">R tutorial</a></div>
+    <div class="top-actions"><span id="runtime-status" class="runtime loading" role="status">Starting R…</span><button id="help" class="quiet">How to play</button></div>
+  <nav class="course-links" aria-label="Class links"><a href="../">Course home</a><a href="checkin.html">Check in for class</a></nav></header>
+  <main>
+    <section class="brief" aria-label="Current mission">
+      <div class="brief-heading"><span class="eyebrow">YOU'RE ON THE NIGHT SHIFT</span><h1>Write code. Keep the city moving.</h1></div>
+      <div class="brief-copy"><p id="mission-description">Run the working model, then change the number of docks. Watch your R code decide which cars charge and which wait.</p><div id="mission-progress" class="mission-progress">PROTOTYPE <span>•</span> 3 ways to explore</div></div>
+    </section>
+    <div class="workspace">
+      <section class="code-panel panel" aria-label="R code editor">
+        <div class="panel-heading"><span class="file-name"><span class="r-icon">R</span> night_shift.R</span><span id="save-status" class="secondary">Saved on this device</span></div>
+        <div class="preset-row"><label for="mission-select">Mission</label><select id="mission-select"><option value="explore">Explore the hub</option><option value="repair">Find the missing cars</option><option value="random">A month of surprises</option></select><button id="load-mission" class="small-button">Load</button></div>
+        <div class="code-wrap" id="code-wrap"><div id="line-numbers" aria-hidden="true"></div><div class="code-layer"><pre id="highlight" aria-hidden="true"></pre><textarea id="code" aria-label="R code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div>
+        <div class="editor-footer"><span id="editor-state">Edit the code, then run it.</span><span>⌘ / Ctrl + Enter</span></div>
+        <div class="run-row"><button id="run" class="primary" disabled><span class="play-icon" aria-hidden="true"></span>Run R code</button><button id="stop-r" class="small-button" hidden>Stop R</button><button id="download" class="quiet">Download .R</button></div>
+        <details class="code-help"><summary>What the animation needs</summary><p>Keep <code>num_docks</code>, <code>initial_backlog</code>, and <code>daily_cost</code>. Return a data frame named <code>result</code> with columns <code>day</code>, <code>arrivals</code>, <code>previous</code>, <code>charged</code>, <code>backlog</code>, and <code>cost</code>. All counts use charging units: one unit = 10 cars.</p><p>Try <code>num_docks &lt;- 3</code>. The same arrivals let you compare the effect of capacity.</p></details>
+      </section>
+      <section class="simulation-panel" aria-label="Charging hub simulation">
+        <div class="hub panel">
+          <div class="hub-heading"><div><span class="eyebrow">MOWAY CHARGING HUB</span><h2 id="day-label">Before night 1</h2></div><div class="phase-pill" id="phase-label">Awaiting your code</div></div>
+          <div class="stage-wrap">
+            <svg id="stage" viewBox="0 0 940 390" role="img" aria-labelledby="stage-title stage-description">
+              <title id="stage-title">MoWay charging hub</title><desc id="stage-description">Run your R code to animate arrivals, charging, and the overnight queue. Each car icon represents ten cars.</desc>
+              <defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#21323a" stroke-width=".6"/></pattern><filter id="glow"><feGaussianBlur stdDeviation="5"/></filter></defs>
+              <rect width="940" height="390" fill="url(#grid)"/>
+              <path d="M-30 193H258 Q280 193 280 220V341H693V193H970" fill="none" stroke="#203039" stroke-width="80"/>
+              <path d="M-30 193H250 M311 341H655 M730 193H970" fill="none" stroke="#42545d" stroke-width="2" stroke-dasharray="13 13"/>
+              <rect x="298" y="74" width="340" height="240" rx="18" fill="#14262e" stroke="#344a52"/>
+              <rect x="728" y="89" width="180" height="238" rx="14" fill="#19292e" stroke="#3e4c45" stroke-dasharray="4 5"/>
+              <text class="map-label" x="40" y="81">ARRIVALS</text><text class="map-label" x="319" y="53">CHARGING DOCKS</text><text class="map-label" x="743" y="65">OVERNIGHT QUEUE</text>
+              <text class="map-note" x="40" y="106">Returning from the city</text><text class="map-note" x="743" y="352" id="queue-map-label">Waiting for the next night</text>
+              <g id="dock-layer"></g><g id="car-layer"></g>
+              <text class="map-label" x="40" y="337" fill="#a9c2ce">MOWAY / OPERATIONS</text><text class="map-note" x="40" y="361">One icon = 10 cars = 1 unit</text>
+              <text class="map-note" x="742" y="376" id="overflow-label"></text>
+            </svg>
+            <div class="stage-start" id="stage-start"><span class="mini-bolt">ϟ</span><strong>Your code runs this hub.</strong><span>Press Run R code to start the night shift.</span></div>
+          </div>
+          <div class="legend"><span><i class="legend-car arrival"></i>Arriving</span><span><i class="legend-car charging"></i>Charging</span><span><i class="legend-car waiting"></i>Waiting overnight</span><span id="dock-count">2 docks</span></div>
+          <div class="metrics"><div><span>New arrivals</span><strong id="metric-arrivals">—</strong><small>charging units</small></div><div><span>Charged tonight</span><strong id="metric-charged">—</strong><small>charging units</small></div><div class="queue-metric"><span>Waiting overnight</span><strong id="metric-backlog">—</strong><small id="metric-cars">— cars</small></div><div><span>Total delay cost</span><strong id="metric-cost">—</strong><small id="metric-tonight">$10,000 / unit-night</small></div></div>
+          <div class="playback"><button id="play" class="play-button" disabled>Play</button><button id="next" class="small-button" disabled>Next night</button><button id="replay" class="icon-button" aria-label="Replay from the beginning" title="Replay" disabled>↺</button><div class="scrubber-wrap"><input id="scrubber" type="range" min="0" max="10" value="0" aria-label="Night to inspect" disabled><span id="playback-count">0 / 10 nights</span></div><label class="speed-label" for="speed">Speed<select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label></div>
+        </div>
+        <section class="feedback panel" id="feedback" aria-live="polite"><span class="feedback-icon" id="feedback-icon">i</span><div><strong id="feedback-title">Your first experiment</strong><p id="feedback-text">Run the example. On night 1, three units arrive at two docks. What happens to the unit that cannot charge?</p><button id="hint" class="inline-button" hidden>Show a hint</button></div></section>
+        <section class="results panel" aria-label="Simulation results"><div class="results-heading"><div class="tabs" role="tablist"><button id="chart-tab" role="tab" aria-selected="true" aria-controls="chart-panel">Queue history</button><button id="table-tab" role="tab" aria-selected="false" aria-controls="table-panel">R results</button><button id="console-tab" role="tab" aria-selected="false" aria-controls="console-panel">R console</button></div><span id="run-summary" class="secondary">No run yet</span></div>
+          <div id="chart-panel" role="tabpanel" aria-labelledby="chart-tab"><div id="chart-empty" class="empty-state">Your overnight backlog will appear here.</div><svg id="chart" viewBox="0 0 800 150" role="img" aria-label="Backlog by night" hidden></svg><div class="chart-footer"><span>Units waiting at the end of each night</span><span id="run-total"></span></div></div>
+          <div id="table-panel" role="tabpanel" aria-labelledby="table-tab" hidden><div class="table-scroll"><table><thead><tr><th>Night</th><th>Arrivals</th><th>Previous</th><th>Charged</th><th>Backlog</th><th>Delay cost</th></tr></thead><tbody id="result-table"><tr><td colspan="6">Run your code to see its result data frame.</td></tr></tbody></table></div><p class="table-caption">Values returned by your R code. Select a row to inspect that night.</p></div>
+          <div id="console-panel" role="tabpanel" aria-labelledby="console-tab" hidden><pre id="console-output">R is starting. The first load downloads the R runtime.
+Your script runs on this device.</pre></div>
+        </section>
+      </section>
+    </div>
+    <footer class="footer"><span>LECTURE 9 <span>/</span> SIMULATING A SYSTEM WITH MEMORY</span><span>Real R in your browser <span>·</span> Prototype</span></footer>
+  </main>
+  <dialog id="help-dialog"><button id="close-help" class="dialog-close" aria-label="Close instructions">×</button><span class="eyebrow">WELCOME TO THE NIGHT SHIFT</span><h2>Code it. Run it. Watch it.</h2><ol><li><strong>Run the working example.</strong> Blue cars arrive, green cars charge, and amber cars wait overnight.</li><li><strong>Change the code.</strong> Try three docks. R recalculates the results using the same arrivals.</li><li><strong>Find the missing cars.</strong> Choose that mission and press Load. Repair the broken backlog logic.</li><li><strong>Try a month of surprises.</strong> Use R’s random sampling to test a 30-night shift.</li></ol><p>Each car icon is one charging unit of 10 cars. Each dock processes one unit per night. A unit left overnight costs $10,000 for that night.</p><p>Play and Next night replay the table your R code produced. Queue history and R results let you inspect it. Edits take effect when you run again.</p><button id="start-playing" class="primary">Start exploring</button></dialog>
+  <dialog id="replace-dialog"><h2>Load this mission?</h2><p>This replaces the code in the editor. Download your current script first if you want to keep a copy.</p><div class="dialog-actions"><button id="cancel-replace" class="small-button">Keep editing</button><button id="confirm-replace" class="primary">Load mission</button></div></dialog>
+  <noscript>This game needs JavaScript to run R and animate the charging hub.</noscript>
+</body>
+</html>
