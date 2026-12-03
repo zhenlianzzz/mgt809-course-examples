@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c171e">
+  <title>MoWay — Make a Decision</title>
+  <meta name="description" content="Compare annual delay and added capacity costs for two docks versus three docks at MoWay.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23b7ed78'/%3E%3Cpath d='M35 8 16 35h15l-3 21 21-29H34z' fill='%23111e25'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="tutorial.css"><link rel="stylesheet" href="course.css"><link rel="stylesheet" href="decision.css">
+  <script type="module" src="decision.mjs"></script>
+<link rel="stylesheet" href="course-links.css"></head>
+<body>
+<a class="skip-link" href="#decision-title">Skip to the comparison</a>
+<header class="site-header"><a class="brand" href="./"><span class="bolt" aria-hidden="true">ϟ</span><span>MoWay<small>THE NIGHT SHIFT</small></span></a><span class="course-label">MGT 809 · LECTURE 9</span><a class="header-link" href="code.html">Back to the R code</a><nav class="course-links" aria-label="Class links"><a href="../">Course home</a><a href="checkin.html">Check in for class</a></nav></header>
+<main>
+  <nav class="course-nav" aria-label="Course modules"><a href="./"><span>1</span><div>Understand the case<small>Make an initial recommendation</small></div></a><a href="framework.html"><span>2</span><div>Build the framework<small>Daily rules and arrival data</small></div></a><a href="code.html"><span>3</span><div>Write the R code<small>Short examples, real R</small></div></a><a href="decision.html" aria-current="step"><span>4</span><div>Make a decision<small>Compare total annual costs</small></div></a></nav>
+  <article class="lesson decision-card">
+    <p class="eyebrow">STEP 4 · WRAP UP</p>
+    <h1 id="decision-title" tabindex="-1">Is another dock worth it?</h1>
+    <p class="decision-intro">Use your average annual delay costs from R. Add the cost of the extra dock to compare total annual costs.</p>
+    <table class="cost-table">
+      <caption>Estimated annual costs</caption>
+      <thead><tr><th scope="col">Cost per year</th><th scope="col">Keep two docks</th><th scope="col">Add a third dock</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Delay cost <small>Enter your estimate</small></th><td><label class="sr-only" for="delay-two">Annual delay cost with two docks</label><input id="delay-two" type="text" inputmode="decimal" value="4,439,980" maxlength="30" aria-describedby="estimate-note cost-error"></td><td><label class="sr-only" for="delay-three">Annual delay cost with three docks</label><input id="delay-three" type="text" inputmode="decimal" value="789,500" maxlength="30" aria-describedby="estimate-note cost-error"></td></tr>
+        <tr><th scope="row">Added capacity cost</th><td>$0</td><td>$5,000,000</td></tr>
+        <tr class="total-row"><th scope="row">Total cost</th><td id="total-two">$4,439,980</td><td id="total-three">$5,789,500</td></tr>
+      </tbody>
+    </table>
+    <p id="cost-error" class="cost-error" role="status" hidden>Enter a nonnegative dollar amount for each delay-cost estimate.</p>
+    <p id="estimate-note" class="estimate-note">Example: 1,000 trials of 365 days, each starting empty. Replace these estimates with your own if you used a warm-up.</p>
+    <p class="estimate-note">Costs common to both options are omitted. Use the same simulation setup and arrival draws for both options.</p>
+    <p id="comparison" class="comparison" aria-live="polite">Keeping two docks costs $1,349,520 less per year with these estimates.</p>
+    <a class="return-link" href="code.html">Return to the R code</a>
+  </article>
+  <footer><span>MoWay · MGT 809 · Lecture 9</span><a href="./">Revisit the case</a></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0c171e">
+  <title>MoWay — Plan the Daily Table</title>
+  <meta name="description" content="Plan a simulation in a worksheet: arrivals, charging, remaining groups, and delay cost. Separate the first-day relationships from later days before writing R.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23b7ed78'/%3E%3Cpath d='M35 8 16 35h15l-3 21 21-29H34z' fill='%23111e25'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="framework.css">
+  <script type="module" src="framework.mjs"></script>
+<link rel="stylesheet" href="course-links.css"></head>
+<body>
+<a class="skip-link" href="#worksheet">Skip to the worksheet</a>
+<header class="site-header">
+  <a class="brand" href="./" aria-label="MoWay home"><span class="brand-bolt" aria-hidden="true">ϟ</span><span>MoWay<small>THE NIGHT SHIFT</small></span></a>
+  <span class="course-label">MGT 809 · LECTURE 9</span>
+  <div class="header-actions"><span class="save-status" id="sheet-save-status" role="status">Saves as you type</span><button class="quiet" id="open-help">How to use</button></div>
+<nav class="course-links" aria-label="Class links"><a href="../">Course home</a><a href="checkin.html">Check in for class</a></nav></header>
+<main>
+  <nav class="course-nav" aria-label="Course modules">
+    <a href="./"><span>1</span><div>Understand the case<small>Make an initial recommendation</small></div></a>
+    <a href="framework.html" aria-current="step"><span>2</span><div>Build the framework<small>Daily rules and arrival data</small></div></a>
+    <a href="code.html"><span>3</span><div>Write the R code<small>Short examples, real R</small></div></a>
+    <a href="decision.html"><span>4</span><div>Make a decision<small>Compare total annual costs</small></div></a>
+  </nav>
+  <nav class="planning-nav" aria-label="Framework pages"><a href="framework.html" aria-current="page">The daily table</a><a href="code-plan.html">Arrival data</a></nav>
+  <section class="worksheet-intro" aria-labelledby="sheet-title">
+    <p class="eyebrow">STEP 2 · PLAN BEFORE YOU CODE</p>
+    <h1 id="sheet-title" tabindex="-1">One year. One row at a time.</h1>
+    <p class="lead">What happens each night? Build the columns together, then write how they connect.</p>
+    <p class="intro-note">Start with MoWay’s two existing docks. Each row covers one night of arrivals and charging, ending the next morning.</p>
+  </section>
+
+  <section class="given-strip" aria-label="Given inputs from the case">
+    <div><span>UNIT</span><strong>1 group = 10 cars</strong></div>
+    <div><span>GIVEN CAPACITY</span><strong>2 groups per night</strong></div>
+    <div><span>GIVEN DELAY RATE</span><strong>$10,000 per group</strong><small>for each morning it remains uncharged</small></div>
+  </section>
+
+  <details class="discussion-toggle" id="sequence-details">
+    <summary><span>Discuss the sequence of events</span><small>Optional ordering activity</small></summary>
+    <div class="discussion-content">
+      <p>Which information do you need before each calculation? Move the operations into an order that works.</p>
+      <ol id="sequence-list" class="sequence-list"></ol>
+      <button class="secondary" id="check-sequence">Check the order</button>
+      <p id="sequence-feedback" class="sequence-feedback" role="status"></p>
+    </div>
+  </details>
+
+  <section id="worksheet" class="worksheet panel" aria-labelledby="worksheet-title">
+    <div class="sheet-toolbar">
+      <div><span class="tag">YOUR DAILY TABLE</span><h2 id="worksheet-title">Start with arrival, charged, remaining.</h2></div>
+      <div class="sheet-toggles" aria-label="Add to the worksheet as the model develops">
+        <label class="switch-label"><input id="add-later-rules" type="checkbox" role="switch"><span class="switch-track" aria-hidden="true"></span><span>Add Day i rule</span></label>
+        <label class="switch-label"><input id="add-cost" type="checkbox" role="switch"><span class="switch-track" aria-hidden="true"></span><span>Track delay cost</span></label>
+      </div>
+    </div>
+    <div class="sheet-instructions"><p>Write the <strong>Day 1 relationships</strong> for a hub that starts empty. Add a second rule row for <strong>Day i, i from 2-365</strong>, when yesterday’s remaining groups also need charging.</p><p class="example-instruction">Try your rules below with the three known arrivals: <strong>3, 3, and 0 groups</strong>.</p><span>Planning notes only · formulas do not run here</span><p id="imported-notes" hidden>Your earlier relationship notes are in the Day i row. Revise them to refer directly to yesterday’s remaining.</p></div>
+    <div class="worksheet-scroll" tabindex="0" role="region" aria-label="Editable planning table; scroll sideways on small screens">
+      <table id="planning-table"><caption class="sr-only">Write relationships for Day 1, then optionally add a rule row for Day 2 through Day 365. Below the rules, enter numeric values for the first three days. Arrival values are given.</caption><thead id="sheet-head"></thead><tbody id="sheet-body"></tbody></table>
+    </div>
+    <div class="sheet-notes">
+      <p id="memory-note"><span class="memory-key">MEMORY</span><strong>Day 1:</strong> start empty. <strong>Day i, i from 2-365:</strong> read remaining from the previous day’s row.</p>
+      <p id="cost-note" hidden><span class="cost-key">COST</span>The rate is given. Your relationship determines how many groups incur it after charging.</p>
+      <p class="clock-note"><span>CLOCK</span>Day 1, Day 2, …, Day 365. Later days are left blank until we simulate them.</p>
+    </div>
+    <div class="sheet-check"><button class="secondary" id="check-examples">Check the three days</button><p id="check-note"></p></div>
+    <div id="example-feedback" class="sheet-feedback" role="status" aria-live="polite"></div>
+  </section>
+  <p class="scroll-tip">On a small screen, scroll sideways inside the sheet to see all columns.</p>
+  <div id="sheet-change-status" class="sr-only" role="status" aria-live="polite"></div>
+  <p id="storage-note" class="storage-note" hidden>Browser storage is unavailable. Keep this page open and copy your notes before leaving.</p>
+
+  <div class="worksheet-options">
+    <details class="discussion-toggle reference-toggle">
+      <summary><span>Compare with a possible set of relationships</span><small>Open after your discussion</small></summary>
+      <dl id="reference-relationships" class="reference-relationships"></dl>
+    </details>
+  </div>
+
+  <section class="next-discussion" aria-labelledby="next-title">
+    <div><span class="tag">NEXT · THE ARRIVAL DATA</span><h2 id="next-title">Where do the arrival probabilities come from?</h2><p>Follow the raw records from individual cars to a probability distribution.</p></div>
+    <a href="code-plan.html" class="secondary button-link">Explore the arrival data</a>
+  </section>
+  <footer><span>MoWay · Your worksheet saves as you type in this browser.</span><div><button class="text-button" id="open-restart">Clear this worksheet</button><a href="./">Return to the case</a></div></footer>
+</main>
+<dialog id="help-dialog" aria-labelledby="help-title">
+  <button class="dialog-close" data-close="help-dialog" aria-label="Close instructions">×</button>
+  <h2 id="help-title">Build the table together.</h2>
+  <ol class="rules-list"><li>Write the <strong>Day 1 rule</strong> for arrival, charged, and remaining. The hub starts empty, so there are no groups from a previous day.</li><li>Switch on <strong>Add Day i rule</strong> to add another relationship row. These calculations read yesterday’s remaining directly. You can write words or formulas.</li><li>Switch on <strong>Track delay cost</strong> to add the cost column. The $10,000 rate is already given; the cost relationship works the same way every day.</li><li>Enter numbers for the three known days and use <strong>Check the three days</strong>. This checks the numbers; your relationship notes are for classroom discussion.</li></ol>
+  <p>The ordering activity and example relationships open and close. Hiding the later-day rule row or cost column keeps what you typed. All work saves in this browser.</p>
+  <button class="primary" data-close="help-dialog">Back to the worksheet</button>
+</dialog>
+<dialog id="restart-dialog" aria-labelledby="restart-title">
+  <h2 id="restart-title">Clear this worksheet?</h2><p>This clears this planning sheet’s entries and switches. Your Step 1 recommendation, earlier framework answers, and R lesson work are kept.</p>
+  <div class="action-row"><button class="secondary" data-close="restart-dialog">Keep my work</button><button class="primary" id="confirm-restart">Clear worksheet</button></div>
+</dialog>
+<noscript><p class="noscript">Enable JavaScript to use the planning worksheet.</p></noscript>
+</body>
+</html>

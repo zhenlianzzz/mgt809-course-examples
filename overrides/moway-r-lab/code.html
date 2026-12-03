@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c171e">
+  <title>MoWay — R Tutorial</title>
+  <meta name="description" content="Build MoWay’s charging simulation in four short R lessons: draw arrivals, create the table, simulate one year, then repeat whole years.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23b7ed78'/%3E%3Cpath d='M35 8 16 35h15l-3 21 21-29H34z' fill='%23111e25'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="tutorial.css"><link rel="stylesheet" href="course.css">
+  <script type="module" src="tutorial.mjs"></script>
+<link rel="stylesheet" href="course-links.css"></head>
+<body>
+<a class="skip-link" href="#lesson-title">Skip to the lesson</a>
+<header class="site-header">
+  <a class="brand" href="./"><span class="bolt" aria-hidden="true">ϟ</span><span>MoWay<small>THE NIGHT SHIFT</small></span></a>
+  <span class="course-label">MGT 809 · LECTURE 9</span>
+  <a class="header-link" href="free-play.html">Free play ↗</a>
+<nav class="course-links" aria-label="Class links"><a href="../">Course home</a><a href="checkin.html">Check in for class</a></nav></header>
+<main>
+  <nav class="course-nav" aria-label="Course modules">
+    <a href="./"><span>1</span><div>Understand the case<small>Make an initial recommendation</small></div></a>
+    <a href="framework.html"><span>2</span><div>Build the framework<small>Daily rules and arrival data</small></div></a>
+    <a href="code.html" aria-current="step"><span>3</span><div>Write the R code<small>Short examples, real R</small></div></a>
+    <a href="decision.html"><span>4</span><div>Make a decision<small>Compare total annual costs</small></div></a>
+  </nav>
+  <div class="page-intro"><div><p class="eyebrow">STEP 3 · WRITE THE R CODE</p><h1>Build it, one idea at a time.</h1></div><p>One worked example. Three coding exercises.</p></div>
+  <div class="tutorial-layout">
+    <aside class="lesson-sidebar">
+      <p class="sidebar-label">IN THIS TUTORIAL</p>
+      <nav id="module-list" aria-label="R tutorial modules"></nav>
+      <p class="sidebar-note">Module 1 is a worked example. In modules 2–4, replace the TODO comments with your R code. All modules share one R session.</p>
+      <a class="reference-link" href="framework.html">← The planning worksheet</a>
+      <a class="reference-link" href="code-plan.html">Arrival probabilities ↗</a>
+    </aside>
+    <article class="lesson">
+      <div class="lesson-copy">
+        <p id="lesson-position" class="module-position">MODULE 1 OF 4</p>
+        <h2 id="lesson-title" tabindex="-1">Draw arrivals</h2>
+        <p id="lesson-introduction"></p>
+        <p id="lesson-explanation"></p>
+      </div>
+      <section class="code-example" aria-label="Editable R example">
+        <div class="editor-heading"><label for="r-code"><span class="r-badge">R</span> <span id="example-label">Worked example</span></label><button id="reset-example" class="reset-button" type="button">Reset example</button></div>
+        <textarea id="r-code" rows="10" maxlength="50000" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-describedby="code-hint selection-help" aria-label="Draw arrivals R code"></textarea>
+        <div class="run-bar">
+          <button id="run-selection" class="run-button" type="button" disabled>Run line</button>
+          <button id="run-code" class="run-all" type="button" disabled>Run all</button>
+          <span id="engine-status" class="engine-status loading" role="status">Starting R…</span>
+          <button id="retry-r" class="runtime-button" type="button" hidden>Retry R</button>
+          <button id="stop-r" class="runtime-button" type="button" hidden>Stop R</button>
+          <button id="clear-r" class="runtime-button clear-r" type="button" disabled title="Clear all R variables; keep your code">Clear R</button>
+        </div>
+        <div class="execution-help"><span id="code-hint">Ctrl / ⌘ + Enter: selection or current line.</span><span id="selection-help">For a loop or multi-line call, select the whole block.</span></div>
+        <p id="engine-help" class="engine-help">The first visit may take a moment to load R.</p>
+      </section>
+      <section id="output-section" class="output-section" aria-labelledby="output-title">
+        <div class="output-heading"><h3 id="output-title">Output</h3><span id="output-state" class="output-state">Not run yet</span></div>
+        <pre id="output" tabindex="0" aria-label="R output">Run the example to see its output here.</pre>
+      </section>
+      <div class="lesson-after">
+        <p id="lesson-note" class="lesson-note"></p>
+        <p id="practice-note" class="lesson-note" hidden>To test a completed exercise from scratch, use Clear R, then Run all. This checks that your code creates every variable it needs.</p>
+        <details id="earlier-day-one" class="earlier-work" hidden><summary>Your earlier Day 1 code</summary><p>Saved from the previous Day 1 exercise. You can reuse your calculations in the one-year exercise above.</p><pre id="earlier-day-one-code" tabindex="0" aria-label="Saved earlier Day 1 code"></pre></details>
+        <div class="try-box"><h3>Try this</h3><p id="try-copy"></p></div>
+        <details id="initialization-discussion" class="earlier-work initialization-discussion" hidden><summary>If time: initialization</summary><p>Why does each simulated year start with an empty queue? Would that be a reasonable assumption for a hub already in operation?</p><p>Which values should reset at the start of each trial, and which values should carry over from one day to the next?</p></details>
+        <div class="lesson-bottom"><span id="draft-status">Edits saved in this browser</span><span id="session-note" role="status">Variables stay across modules until you clear R, stop R, or reload.</span></div>
+        <nav class="lesson-pagination" aria-label="Previous and next R lesson"><button id="previous-lesson" type="button" disabled>← Previous</button><button id="next-lesson" type="button">Next module →</button><a id="decision-link" href="decision.html" hidden>Compare annual costs</a></nav>
+      </div>
+    </article>
+  </div>
+  <footer><span>MoWay · MGT 809 · Lecture 9</span><div><a href="practice.html">Original exercises</a><a href="free-play.html">Free play &amp; animation</a></div></footer>
+</main>
+<div id="run-announcement" class="sr-only" role="status" aria-live="polite"></div>
+<dialog id="reset-dialog" aria-labelledby="reset-title"><h2 id="reset-title">Restore this example?</h2><p>This replaces your edits in this module with the original code. Your R variables are kept; use Clear R to clear them.</p><div class="dialog-actions"><button id="cancel-reset" type="button" autofocus>Keep my code</button><button id="confirm-reset" class="run-button" type="button">Restore example</button></div></dialog>
+<noscript><p class="noscript">Enable JavaScript to edit and run the R examples.</p></noscript>
+</body>
+</html>
