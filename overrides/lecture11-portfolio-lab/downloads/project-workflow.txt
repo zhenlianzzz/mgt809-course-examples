@@ -1,0 +1,76 @@
+LECTURE 11: TAKE PRESAMPLING INTO YOUR PROJECT
+
+CLASS WORKFLOW
+1. Write the independent model with the instructor in the blank editor.
+   Compare the simulated mean, standard deviation, and probability of a
+   return above 10% with the theoretical predictions.
+2. Complete the correlated-return loop using the supplied covariance matrix.
+3. Discuss choosing weights: minimizing variance is a quadratic optimization
+   problem. Then consider how to optimize when no convenient formula is
+   available. Generate sample in R once, load it into Solver, review the
+   objective and constraints, and click Solve. Every candidate allocation
+   uses the same stock-return sample.
+4. Select Use result in R, then Run all in Exercise 4. The complete code uses
+   allocation <- chosen_weights and the same loop as Exercise 2. Report the
+   weights, mean, standard deviation, variance, and loss probability.
+   Fresh draws provide a simulation check of the chosen portfolio.
+
+THE OPTIMIZATION MODEL
+- Decision variables: fractions invested in A, B, and C; all are nonnegative.
+- Default objective: minimize the fraction of returns at or below -10%,
+  matching the loss cutoff in the lecture slides.
+  You can instead minimize the sample standard deviation.
+- Default constraints: at least 12% expected return and exactly 100%
+  invested. The optional cash-allowed budget treats cash as earning 0%.
+- Expected return uses stock_mean, not the mean of the simulated sample.
+- The stock-return rows remain fixed throughout Solver's search. Only the
+  allocation changes. Load a new R sample when you want to replace the
+  comparison sample.
+- The evolutionary search returns the best feasible allocation it found,
+  not a certificate of a global optimum. Different samples can lead to
+  different choices.
+
+CONTINUE IN RSTUDIO
+Save your edited code from each exercise and download the selected decision
+R file. Run that result file before the Step 4 simulation code. It supplies
+chosen_weights, loss_cutoff, stock_mean, and cov_mat, which the simulation
+uses. The result file preserves the model and selected decision so the
+simulation can run in a fresh R session. Install MASS once if necessary.
+
+lecture11-starter.R contains the blank walkthrough area and coding exercises.
+lecture11-reference.R contains complete calculations. Its Step 4 simulation
+section uses an explicitly labeled illustrative allocation; replace that
+setup with your downloaded result to check your own decision.
+
+APPLY THIS TO YOUR PROJECT
+1. State the decision, objective, and constraints.
+2. Model the uncertain inputs and their dependence. One scenario should
+   group values that belong together, such as demands during the same day.
+3. Generate a comparison sample once, outside the decision-evaluation code.
+4. Evaluate candidate decisions on those same inputs. Your evaluation
+   function should not generate new uncertain inputs each time it is called.
+5. Optimize, record the search method, and check all constraints.
+6. Hold the chosen decision fixed and evaluate it on a new, independent
+   sample. If you revise the decision, reserve another fresh sample for
+   its final assessment.
+
+WHAT TO REPORT
+- Decision variables and selected values
+- Input distributions, dependence assumptions, and sample size
+- Objective and constraints
+- Search method and relevant settings
+- Performance on the optimization and fresh validation samples
+- How sampling variability or modeling assumptions could affect the result
+
+REMEMBER
+Fixed scenarios make comparisons repeatable; they do not remove sampling
+error. A count-based loss probability is usually stepwise as a function of
+the decision. Presampling does not make that objective smooth.
+
+For this joint normal, linear portfolio model, risk can also be calculated
+analytically. The simulation workflow transfers to models with more complex
+outcome calculations.
+
+If the decision changes the distribution of uncertain inputs, freeze
+underlying random draws and transform them appropriately for each decision.
+One fixed table of realized inputs may then be insufficient.
