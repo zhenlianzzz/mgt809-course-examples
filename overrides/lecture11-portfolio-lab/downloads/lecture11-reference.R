@@ -56,7 +56,7 @@ sd(total_return_by_iteration)
 var(total_return_by_iteration)
 
 # EXERCISE 3 - PRESAMPLING
-set.seed(3)
+set.seed(1)
 library(MASS)
 
 stock_mean <- c(0.14, 0.11, 0.10)
@@ -81,7 +81,7 @@ chosen_weights <- c(0.50, 0.00, 0.50)
 loss_cutoff <- -0.10
 
 # Use result in R in Exercise 3 supplies the weights and stock model.
-set.seed(99)
+set.seed(1)
 library(MASS)
 
 sim_length <- 10000

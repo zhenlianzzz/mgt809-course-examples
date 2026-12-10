@@ -13,7 +13,7 @@ CLASS WORKFLOW
 4. Select Use result in R, then Run all in Exercise 4. The complete code uses
    allocation <- chosen_weights and the same loop as Exercise 2. Report the
    weights, mean, standard deviation, variance, and loss probability.
-   Fresh draws provide a simulation check of the chosen portfolio.
+   The 10,000-trial loop provides a repeatable simulation check.
 
 THE OPTIMIZATION MODEL
 - Decision variables: fractions invested in A, B, and C; all are nonnegative.

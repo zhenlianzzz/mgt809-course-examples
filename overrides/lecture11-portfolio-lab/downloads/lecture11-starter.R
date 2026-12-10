@@ -38,7 +38,7 @@ sd(total_return_by_iteration)
 var(total_return_by_iteration)
 
 # EXERCISE 3 - PRESAMPLE, THEN OPTIMIZE
-set.seed(3)
+set.seed(1)
 library(MASS)
 
 stock_mean <- c(0.14, 0.11, 0.10)
@@ -52,7 +52,7 @@ cov_mat <- matrix(c(
 
 # EXERCISE 4 - SIMULATE YOUR CHOSEN WEIGHTS
 # Use result in R in Exercise 3 supplies the weights and stock model.
-set.seed(99)
+set.seed(1)
 library(MASS)
 
 sim_length <- 10000

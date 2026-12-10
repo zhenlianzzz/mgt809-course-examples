@@ -1,6 +1,7 @@
 import { LESSONS } from './lessons.mjs';
 export { LESSONS };
 export const STORAGE_KEY = 'mgt809-lecture11-r-exercises-v2';
+export const SEED_REVISION = 1;
 
 export function restoreDrafts(raw) {
   const result = { active: LESSONS[0].id, drafts: {} };
@@ -10,7 +11,11 @@ export function restoreDrafts(raw) {
   if (LESSONS.some(item => item.id === saved.active)) result.active = saved.active;
   for (const item of LESSONS) {
     const code = saved.drafts?.[item.id];
-    if (typeof code === 'string' && code.length <= 50000) result.drafts[item.id] = code;
+    if (typeof code === 'string' && code.length <= 50000) {
+      // Update seed lines once, preserving the rest of each saved exercise.
+      result.drafts[item.id] = saved.seedRevision === SEED_REVISION ? code
+        : code.replace(/^([ \t]*set\.seed\([ \t]*)\d+([ \t]*\)[ \t]*(?:#.*)?)$/gm, '$11$2');
+    }
   }
   return result;
 }

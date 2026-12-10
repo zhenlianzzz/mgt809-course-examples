@@ -3,7 +3,7 @@
 // The result is the best allocation found, not a certificate of global optimality.
 
 const EPS = 1e-10;
-const DEFAULTS = Object.freeze({ target: .12, cutoff: -.10, budget: 'all', objective: 'loss', seed: 11, iterations: 160, startWeights: Object.freeze([.5, .25, .25]) });
+const DEFAULTS = Object.freeze({ target: .12, cutoff: -.10, budget: 'all', objective: 'loss', seed: 1, iterations: 160, startWeights: Object.freeze([.5, .25, .25]) });
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const sum = a => a[0] + a[1] + a[2];
 const finiteTriple = a => Array.isArray(a) && a.length === 3 && a.every(Number.isFinite);

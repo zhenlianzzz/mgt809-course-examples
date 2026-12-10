@@ -1,6 +1,6 @@
 import { REngine } from './r-engine.mjs';
 import { SolverPanel } from './solver-ui.mjs';
-import { LESSONS, STORAGE_KEY, restoreDrafts, getRunTarget, consoleProgram, parseConsole } from './tutorial-model.mjs';
+import { LESSONS, STORAGE_KEY, SEED_REVISION, restoreDrafts, getRunTarget, consoleProgram, parseConsole } from './tutorial-model.mjs';
 
 const $ = id => document.getElementById(id);
 let stored = null;
@@ -13,7 +13,7 @@ const draft = item => state.drafts[item.id] ?? item.code;
 
 function save() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ active: state.active, drafts: state.drafts }));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ active: state.active, drafts: state.drafts, seedRevision: SEED_REVISION }));
     state.storageOK = true;
   } catch { state.storageOK = false; }
   $('draft-status').textContent = state.storageOK ? 'Edits saved in this browser' : 'Copy your code before leaving; browser storage is unavailable.';

@@ -39,7 +39,7 @@ export const LESSONS = [
     "tryIt": "Keep the loaded sample fixed. Raise the required expected return from 12% to 13% and solve again. How do the chosen weights and estimated loss probability change?",
     "hint": "<p>Below the TODO, write <code>sample &lt;- mvrnorm(1000, stock_mean, cov_mat)</code>. Run all, then load the result into Solver.</p>",
     "math": "<p>For fixed scenario returns, portfolio return is a weighted sum. Counting how many outcomes fall below a threshold makes the loss-probability objective stepwise. Presampling makes this objective repeatable, but does not make it smooth or remove sampling error.</p><p>The browser uses an evolutionary search that does not require derivatives. With jointly normal returns, portfolio risk can also be calculated analytically; this example teaches a workflow that extends to more complicated simulation models.</p>",
-    "code": "set.seed(3)\nlibrary(MASS)\n\nstock_mean <- c(0.14, 0.11, 0.10)\ncov_mat <- matrix(c(\n  0.04,   0.018,  0.0064,\n  0.018,  0.0225, 0.0084,\n  0.0064, 0.0084, 0.0064\n), 3, 3)\n\n# TODO: Generate all 1000 scenarios with one mvrnorm() call.\n\n"
+    "code": "set.seed(1)\nlibrary(MASS)\n\nstock_mean <- c(0.14, 0.11, 0.10)\ncov_mat <- matrix(c(\n  0.04,   0.018,  0.0064,\n  0.018,  0.0225, 0.0084,\n  0.0064, 0.0084, 0.0064\n), 3, 3)\n\n# TODO: Generate all 1000 scenarios with one mvrnorm() call.\n\n"
   },
   {
     "id": "validate",
@@ -52,7 +52,7 @@ export const LESSONS = [
     "note": "Results use decimals: 0.12 means 12%. The last number is the estimated probability of a return at or below the cutoff selected in Solver. Any uninvested money earns 0%.",
     "tryIt": "Try another allocation and compare its mean return, standard deviation, and loss probability. Keep the seed unchanged so both allocations face the same simulated years.",
     "hint": "",
-    "math": "<p>Why a new seed? Solver chose its weights using the fixed sample in Exercise 3. These new simulated years give another estimate of how that portfolio performs. The estimates may differ because the samples differ.</p>",
-    "code": "# Use result in R in Exercise 3 supplies the weights and stock model.\nset.seed(99)\nlibrary(MASS)\n\nsim_length <- 10000\nallocation <- chosen_weights\n\ntotal_return_by_iteration <- rep(0, sim_length)\n\nfor (i in 1:sim_length) {\n  returns <- mvrnorm(1, stock_mean, cov_mat)\n  total_return_by_iteration[i] <- sum(returns * allocation)\n}\n\nallocation\nmean(total_return_by_iteration)\nsd(total_return_by_iteration)\nvar(total_return_by_iteration)\n\n# Probability of a return at or below the cutoff selected in Solver.\nmean(total_return_by_iteration <= loss_cutoff)"
+    "math": "<p>The seed makes the simulation repeatable. Exercise 4 runs the correlated-return loop for 10,000 trials using your chosen weights. Compare its estimates with the 1,000-scenario results from Solver.</p>",
+    "code": "# Use result in R in Exercise 3 supplies the weights and stock model.\nset.seed(1)\nlibrary(MASS)\n\nsim_length <- 10000\nallocation <- chosen_weights\n\ntotal_return_by_iteration <- rep(0, sim_length)\n\nfor (i in 1:sim_length) {\n  returns <- mvrnorm(1, stock_mean, cov_mat)\n  total_return_by_iteration[i] <- sum(returns * allocation)\n}\n\nallocation\nmean(total_return_by_iteration)\nsd(total_return_by_iteration)\nvar(total_return_by_iteration)\n\n# Probability of a return at or below the cutoff selected in Solver.\nmean(total_return_by_iteration <= loss_cutoff)"
   }
 ];
