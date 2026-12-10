@@ -281,9 +281,3 @@ dialog p { color: var(--muted); font-size: 16px; line-height: 1.65; }
 .header-nav { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 12px 20px; }
 .checkin-link { font-weight: 650; }
 @media (max-width: 600px) { .header-nav { gap: 6px 12px; } }
-
-.solver-capital { display: grid; grid-template-columns: minmax(170px, 1fr) minmax(0, 2fr); gap: 20px; align-items: center; margin: 16px 0; padding: 16px; border: 1px solid #c9b3d5; border-radius: 5px; background: #fff; }
-.solver-capital p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
-.solver-weight-inputs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.solver-allocation-summary { padding: 10px 12px; border-radius: 4px; background: #f1eaf7; font-size: 15px; line-height: 1.6; }
-@media (max-width: 600px) { .solver-capital, .solver-weight-inputs { grid-template-columns: minmax(0, 1fr); } }

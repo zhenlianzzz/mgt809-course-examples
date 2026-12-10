@@ -33,20 +33,12 @@ const rVector = values => 'c(' + values.map(value => {
 
 export function resultRCode(data, result, settings) {
   const mode = settings.objective === 'sd' ? 'sd' : 'loss';
-  const investmentBudget = settings.investmentBudget ?? 10000;
-  if (!Number.isFinite(investmentBudget) || investmentBudget <= 0) {
-    throw new Error('Enter a total investment budget greater than $0.');
-  }
   return `# Lecture 11: selected decision from Portfolio Solver
 # Best feasible allocation found on ${data.rows.length} fixed scenarios.
 # Search seed: ${settings.seed}; objective: ${mode === 'loss' ? 'loss probability' : 'standard deviation'}.
-# Budget: invest ${settings.budget === 'all' ? 'exactly' : 'at most'} $${investmentBudget}. Cash earns 0%.
+# Budget: ${settings.budget === 'all' ? 'exactly' : 'at most'} 100%. Cash earns 0%.
 # Run this setup before the validation exercise. It does not generate returns.
-investment_budget <- ${investmentBudget}
-# A weight is the dollar amount divided by the whole investment budget.
 chosen_weights <- ${rVector(result.weights)}
-chosen_amounts <- investment_budget * chosen_weights
-cash_amount <- max(0, investment_budget - sum(chosen_amounts))
 stock_mean <- ${rVector(data.means)}
 cov_mat <- matrix(${rVector(data.covariance.flat())}, nrow = 3, byrow = TRUE)
 return_target <- ${settings.target}

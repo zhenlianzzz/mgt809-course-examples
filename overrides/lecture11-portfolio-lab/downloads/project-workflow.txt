@@ -16,15 +16,12 @@ CLASS WORKFLOW
    The 10,000-trial loop provides a repeatable simulation check.
 
 THE OPTIMIZATION MODEL
-- Set a total investment budget (the class example uses $10,000).
-- Decision variables: dollars invested in A, B, and C; all are nonnegative.
-  Divide each amount by the total budget to get its R weight: $5,000 out
-  of $10,000 is 50%, or 0.50. Solver shows both amounts and budget shares.
+- Decision variables: fractions invested in A, B, and C; all are nonnegative.
 - Default objective: minimize the fraction of returns at or below -10%,
   matching the loss cutoff in the lecture slides.
   You can instead minimize the sample standard deviation.
-- Default constraints: at least 12% expected return and the entire budget
-  invested. For $10,000, this means $1,200 expected annual profit. The optional cash-allowed budget treats cash as earning 0%.
+- Default constraints: at least 12% expected return and exactly 100%
+  invested. The optional cash-allowed budget treats cash as earning 0%.
 - Expected return uses stock_mean, not the mean of the simulated sample.
 - The stock-return rows remain fixed throughout Solver's search. Only the
   allocation changes. Load a new R sample when you want to replace the
@@ -37,8 +34,7 @@ CONTINUE IN RSTUDIO
 Save your edited code from each exercise and download the selected decision
 R file. Run that result file before the Step 4 simulation code. It supplies
 chosen_weights, loss_cutoff, stock_mean, and cov_mat, which the simulation
-uses. It also records investment_budget, chosen_amounts, and cash_amount.
-Return percentages use the entire budget, including cash. The result file preserves the model and selected decision so the
+uses. The result file preserves the model and selected decision so the
 simulation can run in a fresh R session. Install MASS once if necessary.
 
 lecture11-starter.R contains the blank walkthrough area and coding exercises.
